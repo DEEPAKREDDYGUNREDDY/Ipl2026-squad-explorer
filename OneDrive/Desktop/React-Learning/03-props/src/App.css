@@ -1,0 +1,1423 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 24px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.logotitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logotitle img {
+  height: 32px;
+  width: auto;
+}
+
+.logotitle h1 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pages {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.pages a {
+  color: #aaaaaa;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 2px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.pages a:hover {
+  color: #ffffff;
+}
+
+.pages a.active {
+  color: #ffffff;
+}
+
+.pages a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #d4213d;
+  border-radius: 1px;
+}
+/* Logo + title group (left side) */
+.logotitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logotitle img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.logotitle h1 {
+  color: #ffffff;
+  font-size: 20px;
+  margin: 0;
+}
+
+/* Search group (pushed to the right) */
+.search {
+  margin-left: auto;
+}
+
+.search input {
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.2s ease, width 0.2s ease;
+}
+
+.search input::placeholder {
+  color: #777777;
+}
+
+.search input:focus {
+  border-color: #d4213d;
+  width: 260px;
+}
+
+/* ===== Teams grid ===== */
+.parent {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);    /* always 5 columns */
+  gap: 16px;
+  padding: 2rem 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #0d0d0d;
+}
+
+/* ===== Individual team card ===== */
+.cards {
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+  height: 230px;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle red accent line that appears on hover */
+.cards::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #d4213d;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.cards:hover {
+  transform: translateY(-4px);
+  border-color: #d4213d;
+  background: #1a1a1a;
+}
+
+.cards:hover::before {
+  transform: scaleX(1);
+}
+
+.cards img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.cards h1 {
+  color: #ffffff;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.cards h2 {
+  color: #888888;
+  font-size: 11px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.cards button {
+  padding: 7px 18px;
+  border-radius: 6px;
+  background: #d4213d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.cards button:hover {
+  background: #b01a32;
+}
+
+.cards button:active {
+  transform: scale(0.95);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  .parent {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .parent {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .parent {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 1rem;
+  }
+  
+  .cards {
+    height: 210px;
+  }
+}
+.footer {
+  background-color: #1a1a1a;
+  padding: 16px 30px;
+  text-align: center;
+  border-top: 1px solid #2a2a2a;
+}
+
+.footer h2 {
+  color: #777777;
+  font-size: 13px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ===== Playing 11 container ===== */
+.playing11 {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Team header (logo + name) ===== */
+.playing11-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 2rem;
+}
+
+.playing11-header img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.playing11-header h1 {
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.playing11-header h2 {
+  font-size: 1.1rem;
+  color: #6c7293;
+  font-weight: 400;
+  margin: 0.25rem 0 0 0;
+}
+
+/* ===== Section title ===== */
+.playing11-title {
+  font-size: 1.3rem;
+  color: #1a1a2e;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== Players section: 3 columns ===== */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Each role column (Batters, All-Rounders, Bowlers) */
+.Batters,
+.allrounders,
+.Bowlers {
+  background: #f8f9ff;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  border-top: 4px solid #4e54c8;
+}
+
+/* Column titles */
+.Batters h3:first-child,
+.allrounders h3:first-child,
+.Bowlers h3:first-child {
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  margin: 0 0 0.75rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d0d4e8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Individual player entries — styling the other h3s inside columns */
+.Batters h3,
+.allrounders h3,
+.Bowlers h3 {
+  background: white;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+  font-weight: 500;
+  border-left: 3px solid #4e54c8;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.Batters h3:hover,
+.allrounders h3:hover,
+.Bowlers h3:hover {
+  transform: translateX(3px);
+  box-shadow: 0 2px 8px rgba(78, 84, 200, 0.15);
+}
+
+/* Override title styles back (the :first-child rule above gets overridden by the general h3 rule unless we re-apply) */
+.Batters > h3:first-child,
+.allrounders > h3:first-child,
+.Bowlers > h3:first-child {
+  background: transparent;
+  border-left: none;
+  padding: 0 0 0.5rem 0;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #d0d4e8;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.Batters > h3:first-child:hover,
+.allrounders > h3:first-child:hover,
+.Bowlers > h3:first-child:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Color per column */
+.Batters { border-top-color: #e24b4a; }
+.Batters h3:not(:first-child) { border-left-color: #e24b4a; }
+
+.allrounders { border-top-color: #7f77dd; }
+.allrounders h3:not(:first-child) { border-left-color: #7f77dd; }
+
+.Bowlers { border-top-color: #1d9e75; }
+.Bowlers h3:not(:first-child) { border-left-color: #1d9e75; }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .players-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Back button ===== */
+.back-btn {
+  background: none;
+  border: 2px solid #4e54c8;
+  color: #4e54c8;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #4e54c8;
+  color: white;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .playing11 {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+
+  .playing11-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .playing11-header img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .playing11-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Full-screen dark overlay ===== */
+.playerparent {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  padding: 1.5rem;
+  gap: 0;
+}
+
+/* ===== Header (back button + photo + name + role) ===== */
+.playerintro {
+  background: white;
+  border-radius: 16px 16px 0 0;
+  padding: 1.25rem 1.5rem;
+  width: 460px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #eee;
+  box-sizing: border-box;
+}
+
+/* Back button */
+.playerintro button {
+  background: #f0f0f0;
+  border: none;
+  color: #4e54c8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.playerintro button::before {
+  content: '←';
+  font-size: 14px;
+}
+
+.playerintro button:hover {
+  background: #e0e0f5;
+  transform: translateX(-2px);
+}
+
+.playerintro button:active {
+  transform: scale(0.95);
+}
+
+/* Player photo */
+.playerintro img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4e54c8;
+  flex-shrink: 0;
+}
+
+/* Player name */
+.playerintro h3:nth-of-type(1) {
+  font-size: 1.1rem;
+  color: #1a1a2e;
+  margin: 0;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Role pill */
+.playerintro h3:nth-of-type(2) {
+  display: inline-block;
+  background: #4e54c8;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+/* ===== Stats container — shared across all 3 roles ===== */
+.pc-stats {
+  background: white;
+  border-radius: 0 0 16px 16px;
+  padding: 1.25rem;
+  width: 460px;
+  max-width: 100%;
+  display: grid;
+  gap: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+/* Per-role column count + accent color */
+.pc-batter {
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 3px solid #e24b4a;
+}
+
+.pc-allrounder {
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 3px solid #7f77dd;
+}
+
+.pc-bowler {
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 3px solid #1d9e75;
+}
+
+/* ===== Individual stat cell ===== */
+.pc-stats > div {
+  background: #f8f9ff;
+  padding: 12px 6px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Stat label (first h3 — "Matches", "Runs", etc.) — shown BELOW */
+.pc-stats > div h3:first-child {
+  font-size: 0.65rem;
+  color: #6c7293;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  margin: 0;
+  order: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stat value (second h3 — the number) — shown ABOVE */
+.pc-stats > div h3:last-child {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+  order: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 520px) {
+  .playerintro,
+  .pc-stats {
+    width: 100%;
+  }
+
+  .pc-batter,
+  .pc-bowler {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pc-allrounder {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .playerintro {
+    flex-wrap: wrap;
+  }
+}
+
+.herobanner {
+  background: #0d0d0d;
+  padding: 3rem 1.5rem 2.5rem;
+  text-align: center;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+/* First h3 — small red uppercase "IPL 2026 · SEASON 19" tag */
+.herobanner h3:first-child {
+  color: #d4213d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+}
+
+/* Second h3 — big "Squad Hub" title */
+.herobanner h3:nth-child(2) {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+/* The tagline paragraph */
+.herobanner p {
+  color: #888888;
+  font-size: 0.95rem;
+  margin: 0 auto;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .herobanner {
+    padding: 2rem 1rem 1.75rem;
+  }
+  
+  .herobanner h3:nth-child(2) {
+    font-size: 1.6rem;
+  }
+  
+  .herobanner p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== Section wrapper ===== */
+.recentchampions {
+  padding: 1.5rem;
+  background: #0d0d0d;
+  border-top: 1px solid #1f1f1f;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.recentchampions > h3 {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  text-align: left;
+}
+
+/* ===== Horizontal scroll row ===== */
+.champions-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 12px;          /* room for scrollbar */
+  scroll-behavior: smooth;
+  scrollbar-width: thin;          /* Firefox */
+  scrollbar-color: #444 #1a1a1a;  /* Firefox */
+}
+
+/* Custom scrollbar for Chrome/Edge/Safari */
+.champions-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.champions-scroll::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+.champions-scroll::-webkit-scrollbar-thumb {
+  background: #d4213d;
+  border-radius: 3px;
+}
+
+.champions-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b01a32;
+}
+
+/* ===== Each champion card ===== */
+.winner {
+  flex: 0 0 calc((100% - 48px) / 5);   /* exactly 5 cards visible, 12px × 4 gaps = 48px */
+  min-width: 160px;                     /* never smaller than this, even on mobile */
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.winner:hover {
+  transform: translateY(-3px);
+  border-color: #d4213d;
+}
+
+/* Year label — first h3 */
+.winner h3:nth-of-type(1) {
+  color: #d4213d;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* Logo */
+.winner img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin: 4px 0;
+}
+
+/* Short name — second h3 */
+.winner h3:nth-of-type(2) {
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Captain name — third h3 */
+.winner h3:nth-of-type(3) {
+  color: #888;
+  font-size: 10px;
+  font-weight: 400;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .winner {
+    flex: 0 0 calc((100% - 36px) / 4);   /* 4 visible on tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .winner {
+    flex: 0 0 calc((100% - 24px) / 3);   /* 3 visible on phones */
+    min-width: 120px;
+  }
+}
+
+/* ===== Filter button row ===== */
+.squads {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 1.5rem 1rem 0.5rem;
+  flex-wrap: wrap;
+}
+
+.squads button {
+  background: #1a1a1a;
+  color: #aaaaaa;
+  border: 1px solid #2a2a2a;
+  padding: 8px 22px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.squads button:hover {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #d4213d;
+}
+
+.squads button:active {
+  transform: scale(0.97);
+  background: #d4213d;
+  color: #ffffff;
+  border-color: #d4213d;
+}
+
+.squads button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(212, 33, 61, 0.3);
+}
+
+/* ===== Page wrapper ===== */
+.mainplayers {
+  background: #0d0d0d;
+  min-height: calc(100vh - 80px);
+  padding: 0 2.5rem 3rem;
+}
+
+/* ===== Top heading section ===== */
+.toppart {
+  padding: 2rem 0 1rem;
+  border-bottom: 1px solid #1f1f1f;
+  margin-bottom: 1.5rem;
+}
+
+.toppart h3 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+}
+
+.toppart p {
+  color: #888888;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ===== Grid wrapper (also holds the filter row) ===== */
+.topplayercards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ===== Filter button row — breaks out of grid to span full width ===== */
+.playerbutton {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  padding-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.playerbutton button {
+  background: #1a1a1a;
+  color: #aaaaaa;
+  border: 1px solid #2a2a2a;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playerbutton button:hover {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #d4213d;
+}
+
+/* ===== Individual player card ===== */
+.playercards {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.playercards:hover {
+  transform: translateY(-4px);
+  border-color: #d4213d;
+}
+
+/* Player name (1st h3) */
+.playercards h3:nth-child(1) {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+/* Role pill (2nd h3) */
+.playercards h3:nth-child(2) {
+  color: #d4213d;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: rgba(212, 33, 61, 0.15);
+  padding: 4px 12px;
+  border-radius: 10px;
+  margin: 0;
+}
+
+/* Team logo */
+.playercards img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin: 6px 0 2px;
+}
+
+/* Team name (4th h3, which is last h3) */
+.playercards h3:last-of-type {
+  color: #aaaaaa;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid #2a2a2a;
+  width: 100%;
+}
+
+/* View stats button */
+.playercards button {
+  background: #d4213d;
+  color: #ffffff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s ease;
+}
+
+.playercards button:hover {
+  background: #b01a32;
+}
+
+/* ========================================================================
+   STATS PAGE — works for all three role variants
+   Your outer wrappers: .batstats, .arstats, .bowlstats
+   ======================================================================== */
+
+/* Shared page styles — applied to all 3 wrappers */
+.batstats,
+.arstats,
+.bowlstats {
+  background: #0a0a0a;
+  min-height: calc(100vh - 80px);
+  padding: 1.5rem 2rem 3rem;
+  color: #ffffff;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===== Back button ===== */
+.back-btn {
+  background: #1a1a1a;
+  color: #aaaaaa;
+  border: 1px solid #2a2a2a;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #d4213d;
+}
+
+/* ===== Hero header ===== */
+.batstats .top,
+.arstats .top,
+.bowlstats .top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(253, 185, 19, 0.12) 0%, rgba(10, 10, 10, 0.95) 55%);
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.batstats .top img,
+.arstats .top img,
+.bowlstats .top img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid #2a2a2a;
+  object-fit: contain;
+  background: #1a1a1a;
+  padding: 6px;
+  flex-shrink: 0;
+}
+
+.top-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.top-info h3:nth-child(1) {
+  color: #d4213d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 8px 0;
+}
+
+.top-info h3:nth-child(2) {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.top-info h3:nth-child(3) {
+  color: #aaaaaa;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ===== MID — 3 hero stat cards ===== */
+.batstats .mid,
+.arstats .mid,
+.bowlstats .mid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.m1, .m2, .m3 {
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Red accent bar on the first card */
+.m1::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: #d4213d;
+}
+
+/* Labels — 1st h3 in each mid card */
+.m1 h3:nth-child(1),
+.m2 h3:nth-child(1),
+.m3 h3:nth-child(1) {
+  color: #666;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 12px 0;
+}
+
+/* Values — 2nd h3 in each mid card */
+.m1 h3:nth-child(2),
+.m2 h3:nth-child(2),
+.m3 h3:nth-child(2) {
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+/* First card value gets red color */
+.m1 h3:nth-child(2) {
+  color: #d4213d;
+}
+
+/* Third card — smaller font for "21 | 1" formatting */
+.m3 h3:nth-child(2) {
+  font-size: 28px;
+}
+
+/* ===== BOTTOM — performance summary ===== */
+.batstats .bottom,
+.arstats .bottom,
+.bowlstats .bottom {
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+
+.batstats .bottom > h3,
+.arstats .bottom > h3,
+.bowlstats .bottom > h3 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.bottomtags {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.b1, .b2, .b3, .b4 {
+  background: #0d0d0d;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+/* Labels — 1st h3 in each bottom card */
+.b1 h3:nth-child(1),
+.b2 h3:nth-child(1),
+.b3 h3:nth-child(1),
+.b4 h3:nth-child(1) {
+  color: #666;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+}
+
+/* Values — 2nd h3 in each bottom card */
+.b1 h3:nth-child(2),
+.b2 h3:nth-child(2),
+.b3 h3:nth-child(2),
+.b4 h3:nth-child(2) {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+
+/* ========================================================================
+   ABOUT PAGE
+   ======================================================================== */
+
+.about-page {
+  background: #0a0a0a;
+  min-height: calc(100vh - 80px);
+  color: #ffffff;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 4rem;
+}
+
+/* ===== Hero section ===== */
+.about-hero {
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid #1f1f1f;
+  margin-bottom: 2.5rem;
+}
+
+.about-tag {
+  display: inline-block;
+  color: #d4213d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.about-hero h1 {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.about-sub {
+  color: #aaaaaa;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 720px;
+}
+
+/* ===== Generic section ===== */
+.about-section {
+  margin-bottom: 2.5rem;
+}
+
+.about-section h2 {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.about-section > p {
+  color: #cccccc;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 780px;
+}
+
+/* ===== Features grid ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.feature-card {
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-card:hover {
+  border-color: #d4213d;
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.feature-card h3 {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.feature-card p {
+  color: #888888;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ===== Tech stack ===== */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-pill {
+  background: #1a1a1a;
+  color: #e5e5e5;
+  border: 1px solid #2a2a2a;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Creator card ===== */
+.creator-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, rgba(212, 33, 61, 0.08) 0%, rgba(10, 10, 10, 0.95) 60%);
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+}
+
+.creator-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #d4213d;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.creator-info h3 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.creator-info p {
+  color: #aaaaaa;
+  font-size: 13px;
+  margin: 0 0 10px 0;
+}
+
+.creator-links {
+  display: flex;
+  gap: 16px;
+}
+
+.creator-links a {
+  color: #d4213d;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: color 0.2s ease;
+}
+
+.creator-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ===== Disclaimer ===== */
+.about-disclaimer {
+  color: #666666;
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  margin: 3rem 0 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #1a1a1a;
+  line-height: 1.6;
+}
+
+
+
+
+
+
+
+
+.viewstats-link {
+  display: inline-block;
+  background: #d4213d;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.viewstats-link:hover {
+  background: #b01a32;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
